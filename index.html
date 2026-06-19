@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emoji Challenge — Adivina el Personaje por los Emojis</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="app-shell">
+      <header class="topbar" aria-label="Navegación principal">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">🎭</div>
+          <div>
+            <div>EMOJI CHALLENGE</div>
+            <small class="muted">Adivina el Personaje por los Emojis</small>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-button" id="sound-toggle" type="button" aria-pressed="true">🔊 Sonido</button>
+          <button class="ghost-button" id="open-ranking" type="button">Ranking</button>
+          <button class="ghost-button" id="open-rules" type="button">Reglas</button>
+          <button class="ghost-button" id="open-credits" type="button">Créditos</button>
+        </div>
+      </header>
+
+      <section id="home-screen" class="hero-grid">
+        <article class="hero-card">
+          <h1 class="hero-title">
+            <span>EMOJI</span>
+            <span>CHALLENGE</span>
+          </h1>
+          <p class="hero-copy">
+            Un juego competitivo de adivinanza por turnos inspirado en la energía de Kahoot, Trivia Crack y los mejores juegos de mesa con amigos.
+            Responde rápido, usa pistas con inteligencia y gana la partida con estilo.
+          </p>
+          <div class="hero-actions">
+            <button class="cta-button" id="open-play" type="button">▶ Jugar</button>
+            <button class="secondary-button" id="open-rules-2" type="button" onclick="document.getElementById('open-rules').click()">📘 Reglas</button>
+            <button class="soft-button" id="open-ranking-2" type="button" onclick="document.getElementById('open-ranking').click()">🏆 Ranking</button>
+          </div>
+          <div class="feature-row">
+            <span class="feature-chip">1 a 4 jugadores</span>
+            <span class="feature-chip">3 modos de juego</span>
+            <span class="feature-chip">Pistas y rachas</span>
+            <span class="feature-chip">Historial local</span>
+            <span class="feature-chip">Accesible y responsive</span>
+          </div>
+        </article>
+        <aside class="logo-burst" aria-hidden="true">
+          <div>
+            <div class="logo-bubble">
+              <div class="emoji">🎭</div>
+            </div>
+            <div class="logo-caption">Adivina el personaje antes de que se acabe el tiempo</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Paneles informativos">
+        <article class="panel-card">
+          <div class="section-head">
+            <h2>Cómo se juega</h2>
+            <span class="pill">30 segundos por turno</span>
+          </div>
+          <p class="muted">Cada jugador responde por turnos. Hay hasta 3 intentos por ronda y cada pista revelada resta 2 puntos.</p>
+          <div class="section-actions">
+            <button class="ghost-button" id="open-play-2" type="button" onclick="document.getElementById('open-play').click()">Comenzar</button>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div class="section-head">
+            <h2>Resumen</h2>
+            <span class="pill">Guardado automático</span>
+          </div>
+          <div id="scoreboard-home" class="scoreboard"></div>
+        </article>
+      </section>
+
+      <section id="game-screen" class="game-wrap hidden" aria-label="Juego">
+        <div class="game-stage">
+          <div class="section-head">
+            <div>
+              <h2 id="turn-pill">Turno</h2>
+              <p class="muted"><span id="mode-pill">Modo</span> · <span id="round-pill">Ronda</span></p>
+            </div>
+            <div class="tag" id="timer-tag">⏱ <span id="time-label">30s</span></div>
+          </div>
+
+          <article id="character-card" class="character-card" tabindex="-1">
+            <p class="emoji-clue" id="emoji-clue">🎮</p>
+            <div class="clue-meta">
+              <span id="category-tag" class="tag">Categoría</span>
+              <span id="difficulty-tag" class="tag">Dificultad</span>
+            </div>
+            <ul class="hints" id="hints-list"></ul>
+
+            <div class="answer-zone">
+              <form id="answer-form" class="hidden">
+                <label class="sr-only" for="answer-input">Escribe la respuesta</label>
+                <input id="answer-input" type="text" autocomplete="off" placeholder="Escribe el personaje..." aria-describedby="feedback" />
+                <button class="cta-button" id="submit-answer-btn" type="submit">Responder</button>
+              </form><div id="options-container" class="options-container"></div>
+              <div id="feedback" class="feedback" aria-live="polite">Selecciona la respuesta correcta.</div>
+
+              <div class="tool-actions">
+                <button class="ghost-button" id="hint-btn" type="button">💡 Pista (-2)</button>
+                <button class="ghost-button" id="skip-btn" type="button">⏭ Pasar</button>
+                <button class="ghost-button" id="next-turn-btn" type="button">Pasar turno</button>
+              </div>
+            </div>
+
+            <div class="timer-wrap" aria-label="Tiempo restante">
+              <div class="timer-bar"><div id="time-bar"></div></div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="side-tools">
+          <article class="tool-card panel-card">
+            <div class="section-head">
+              <h2>Tabla de posiciones</h2>
+            </div>
+            <div id="scoreboard-game"></div>
+          </article>
+
+          <article class="tool-card panel-card">
+            <div class="section-head">
+              <h2>Controles</h2>
+            </div>
+            <p class="muted">Elige una opción · H para pista · Escape para salir de modales.</p>
+            <div class="section-actions">
+              <button class="ghost-button" id="restart-btn" type="button">Nueva partida</button>
+              <button class="soft-button" id="back-home-btn" type="button">Volver al inicio</button>
+            </div>
+          </article>
+        </aside>
+      </section>
+    </div>
+
+    <div id="setup-modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+      <form id="setup-form" class="modal-card">
+        <h2 id="setup-title">Preparar partida</h2>
+        <p class="muted">Configura el modo, la cantidad de jugadores y los nombres antes de comenzar.</p>
+
+        <div class="setup-grid">
+          <label>
+            <span>Modo</span>
+            <select id="mode-select">
+              <option value="classic">Modo Clásico — 5 rondas por jugador</option>
+              <option value="quick">Modo Rápido — 3 rondas por jugador</option>
+              <option value="extreme">Modo Extremo — 10 rondas por jugador</option>
+            </select>
+          </label>
+          <label>
+            <span>Número de jugadores</span>
+            <select id="player-count">
+              <option value="1">1 jugador</option>
+              <option value="2" selected>2 jugadores</option>
+              <option value="3">3 jugadores</option>
+              <option value="4">4 jugadores</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="player-inputs" class="player-list"></div>
+
+        <div class="modal-actions">
+          <button class="ghost-button" type="button" id="close-overlay">Cancelar</button>
+          <button class="cta-button" id="start-game-btn" type="submit">Comenzar partida</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="overlay" class="hidden" aria-hidden="true"></div>
+    <section id="ranking-panel" class="panel-card hidden" aria-live="polite"></section>
+    <section id="history-panel" class="panel-card hidden" aria-live="polite"></section>
+    <section id="rules-panel" class="panel-card hidden" aria-live="polite">
+      <div class="panel-head"><h2>Reglas</h2><button class="ghost-button" data-close-panel>Volver</button></div>
+      <p>Responde el personaje correcto a partir de los emojis. Cada jugador tiene 30 segundos por turno, hasta 3 intentos y 3 pistas. El puntaje baja si usas pistas y sube con rachas de aciertos.</p>
+      <p>Atajos: H para pista y Escape para cerrar pantallas.</p>
+    </section>
+    <section id="credits-panel" class="panel-card hidden" aria-live="polite">
+      <div class="panel-head"><h2>Créditos</h2><button class="ghost-button" data-close-panel>Volver</button></div>
+      <p>Diseño, lógica y sistema modular construidos con HTML5, CSS3 y JavaScript Vanilla.</p>
+    </section>
+
+    <div id="final-modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="final-title">
+      <div class="modal-card">
+        <div class="final-trophy" id="final-trophy">🏆</div>
+        <h2 class="final-title" id="final-title">Ganador</h2>
+        <p id="final-body" class="muted"></p>
+        <div class="final-celebration">
+          <div class="achievement-card">
+            <strong>Logros desbloqueados</strong>
+            <div id="final-badges" class="badges"></div>
+          </div>
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr><th>Posición</th><th>Jugador</th><th>Puntos</th><th>Aciertos</th><th>Fallos</th><th>Éxito</th></tr>
+              </thead>
+              <tbody id="final-table"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-button" id="back-home-btn-2" type="button" onclick="document.getElementById('back-home-btn').click()">Volver al inicio</button>
+          <button class="cta-button" type="button" onclick="document.getElementById('restart-btn').click()">Jugar de nuevo</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+    <div id="live-region" class="live-region" aria-live="assertive"></div>
+  </div>
+
+  <script src="js/database.js"></script>
+  <script src="js/players.js"></script>
+  <script src="js/rounds.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
